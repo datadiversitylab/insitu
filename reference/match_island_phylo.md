@@ -1,7 +1,12 @@
-# Imports and validates dated phylogenies with associated island occurrence data
+# Matches phylogeny and location data
 
-Imports and validates dated phylogenies with associated island
-occurrence data
+Given a phylogenetic tree and location information for each species of
+interest, ensures that all species are included both in the phylogeny
+and the location information. Any unmatched species are dropped.
+`insitu` will print out messages clarifying which species were dropped
+from both the tree and data (if any). It will also print out the first
+five rows from the returned `sp_df` tibble to allow users a quick glance
+at their summarized data to identify anything missing.
 
 ## Usage
 

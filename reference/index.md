@@ -7,13 +7,12 @@ Match phylogenies with locality data.
 - [`prep_phylo()`](https://datadiversitylab.github.io/insitu/reference/prep_phylo.md)
   : Prepares a phylogeny for use in the insitu pipeline
 - [`match_island_phylo()`](https://datadiversitylab.github.io/insitu/reference/match_island_phylo.md)
-  : Imports and validates dated phylogenies with associated island
-  occurrence data
+  : Matches phylogeny and location data
 
 ## Ancestral state reconstruction
 
 - [`run_geo_asr()`](https://datadiversitylab.github.io/insitu/reference/run_geo_asr.md)
-  : Runs geographic state ASR (discrete: island; mainland)
+  : Run geographic state ASR
 - [`simmap_insitu()`](https://datadiversitylab.github.io/insitu/reference/simmap_insitu.md)
   : Uses stochastic character mapping to propagate ASR uncertainty
   through speciation classifications. Posterior distribution of in-situ

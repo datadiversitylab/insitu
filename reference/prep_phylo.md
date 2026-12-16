@@ -32,3 +32,21 @@ prep_phylo(phy, force_ultrametric = TRUE, sampling_fraction = 1)
 
 The prepared `phylo` object, with `sampling_fraction` stored as an
 attribute.
+
+## Examples
+
+``` r
+# Generate a random, non-ultrametric tree
+nu_phy <- ape::rtree(n = 30)
+
+# Handle ultrametricity
+phy <- prep_phylo(nu_phy)
+#> Tree is not ultrametric. Forcing ultrametric using phytools::force.ultrametric(method = 'extend'). Internal node ages are preserved.
+#> ***************************************************************
+#> *                          Note:                              *
+#> *    force.ultrametric does not include a formal method to    *
+#> *    ultrametricize a tree & should only be used to coerce    *
+#> *   a phylogeny that fails is.ultrametric due to rounding --  *
+#> *    not as a substitute for formal rate-smoothing methods.   *
+#> ***************************************************************
+```

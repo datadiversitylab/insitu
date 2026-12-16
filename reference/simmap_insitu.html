@@ -11,7 +11,7 @@ the distribution of trees."><meta property="og:image" content="https://datadiver
 
     <a class="navbar-brand me-2" href="../index.html">insitu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,6 +88,64 @@ Default: 10</p></dd>
     <p>A list of island-specific ancestral state reconstructions</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Read in example tree</span></span></span>
+<span class="r-in"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata/Patton_etal_trimmed.tree"</span>,</span></span>
+<span class="r-in"><span>                                   package <span class="op">=</span> <span class="st">"insitu"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Read in example dataset</span></span></span>
+<span class="r-in"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata/anolis_dat.csv"</span>,</span></span>
+<span class="r-in"><span>                            package <span class="op">=</span> <span class="st">"insitu"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Ensure that species represented in both the tree and data are the same</span></span></span>
+<span class="r-in"><span><span class="va">matched</span> <span class="op">&lt;-</span> <span class="fu"><a href="match_island_phylo.html">match_island_phylo</a></span><span class="op">(</span>phy <span class="op">=</span> <span class="va">tree</span>, locs <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Species dropped from the tree because they were not in the data: transversalis and heterodermus</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Species dropped from the data because they were not in the tree: loysiana</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Matching complete! Here are the first 5 locales in your data:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   locale           species_list                                         richness</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Cat Island       distichus                                                   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Cuba             luteogularis, equestris, alutaceus, vanidicus, porc…       10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Hispaniola       coelestinus, aliniger, bahorucoensis, olssoni, inso…       10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Ile de la Tortue distichus                                                   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Jamaica          valencienni, lineatopus, garmani, grahami, sagrei           5</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># User stochastic character mapping to propagate ASR uncertainty</span></span></span>
+<span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">simmap_results</span> <span class="op">&lt;-</span> <span class="fu">simmap_insitu</span><span class="op">(</span>phy <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">phy</span>,</span></span>
+<span class="r-in"><span>                                PAM <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">PAM</span>,</span></span>
+<span class="r-in"><span>                                model <span class="op">=</span> <span class="st">"ER"</span>,</span></span>
+<span class="r-in"><span>                                nsim <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running MCMC burn-in. Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Running 200 generations of MCMC, sampling every 100 generations.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Please wait....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

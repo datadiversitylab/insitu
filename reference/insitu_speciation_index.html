@@ -15,7 +15,7 @@ exclusively assigned to that island."><meta property="og:image" content="https:/
 
     <a class="navbar-brand me-2" href="../index.html">insitu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,6 +90,43 @@ exclusively assigned to that island.</p>
 
 </dl></div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Read tree trimmed from Patton et al. 2021</span></span></span>
+<span class="r-in"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html" class="external-link">read.tree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>,</span></span>
+<span class="r-in"><span>                                   <span class="st">"Patton_etal_trimmed.tree"</span>,</span></span>
+<span class="r-in"><span>                                    package <span class="op">=</span> <span class="st">"insitu"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Read species location dataframe</span></span></span>
+<span class="r-in"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>,</span></span>
+<span class="r-in"><span>                            <span class="st">"anolis_dat.csv"</span>,</span></span>
+<span class="r-in"><span>                             package <span class="op">=</span> <span class="st">"insitu"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Match island data and phylogeny</span></span></span>
+<span class="r-in"><span><span class="va">matched</span> <span class="op">&lt;-</span> <span class="fu"><a href="match_island_phylo.html">match_island_phylo</a></span><span class="op">(</span>phy <span class="op">=</span> <span class="va">tree</span>, locs <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Species dropped from the tree because they were not in the data: transversalis and heterodermus</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Species dropped from the data because they were not in the tree: loysiana</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Matching complete! Here are the first 5 locales in your data:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   locale           species_list                                         richness</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Cat Island       distichus                                                   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Cuba             luteogularis, equestris, alutaceus, vanidicus, porc…       10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Hispaniola       coelestinus, aliniger, bahorucoensis, olssoni, inso…       10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Ile de la Tortue distichus                                                   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Jamaica          valencienni, lineatopus, garmani, grahami, sagrei           5</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Run ASR</span></span></span>
+<span class="r-in"><span><span class="va">asr_insitu</span> <span class="op">&lt;-</span> <span class="fu"><a href="run_geo_asr.html">run_geo_asr</a></span><span class="op">(</span>phy <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">phy</span>, PAM <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">PAM</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Create event object</span></span></span>
+<span class="r-in"><span><span class="va">map_events</span> <span class="op">&lt;-</span> <span class="fu"><a href="map_insitu_events.html">map_insitu_events</a></span><span class="op">(</span>recons <span class="op">=</span> <span class="va">asr_insitu</span>,</span></span>
+<span class="r-in"><span>                                phy <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">phy</span>,</span></span>
+<span class="r-in"><span>                                PAM <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">PAM</span>,</span></span>
+<span class="r-in"><span>                                threshold <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Find insitu speciation index for each island</span></span></span>
+<span class="r-in"><span><span class="va">ind</span> <span class="op">&lt;-</span> <span class="fu">insitu_speciation_index</span><span class="op">(</span>phy <span class="op">=</span> <span class="va">matched</span><span class="op">$</span><span class="va">phy</span>, events <span class="op">=</span> <span class="va">map_events</span><span class="op">)</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

@@ -9,7 +9,7 @@ be fully bifurcating."><meta property="og:image" content="https://datadiversityl
 
     <a class="navbar-brand me-2" href="../index.html">insitu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -78,6 +78,24 @@ estimates. Default: <code>1</code> (complete sampling assumed).</p></dd>
 stored as an attribute.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Generate a random, non-ultrametric tree</span></span></span>
+<span class="r-in"><span><span class="va">nu_phy</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/rtree.html" class="external-link">rtree</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Handle ultrametricity</span></span></span>
+<span class="r-in"><span><span class="va">phy</span> <span class="op">&lt;-</span> <span class="fu">prep_phylo</span><span class="op">(</span><span class="va">nu_phy</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Tree is not ultrametric. Forcing ultrametric using phytools::force.ultrametric(method = 'extend'). Internal node ages are preserved.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ***************************************************************</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> *                          Note:                              *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> *    force.ultrametric does not include a formal method to    *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> *    ultrametricize a tree &amp; should only be used to coerce    *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> *   a phylogeny that fails is.ultrametric due to rounding --  *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> *    not as a substitute for formal rate-smoothing methods.   *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ***************************************************************</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
