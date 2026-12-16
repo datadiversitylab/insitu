@@ -25,6 +25,31 @@
 #'     \item{\code{n_export}}{Export events out of this island.}
 #'     \item{\code{prop_insitu}}{Proportion of species from in-situ speciation.}
 #'   }
+#'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Create event object
+#' map_events <- map_insitu_events(recons = asr_insitu,
+#'                                 phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 threshold = 0.5)
+#'
+#' # Decompose diversity
+#' div <- decompose_diversity(phy = matched$phy, events = map_events, PAM = matched$PAM)
+#'
 #' @export
 decompose_diversity <- function(phy, events, PAM) {
   species_cols <- setdiff(names(PAM), "locale")

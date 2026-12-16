@@ -2,7 +2,7 @@
 % Please edit documentation in R/run_geo_asr.R
 \name{run_geo_asr}
 \alias{run_geo_asr}
-\title{Runs geographic state ASR (discrete: island; mainland)}
+\title{Run geographic state ASR}
 \usage{
 run_geo_asr(phy, PAM, model = "ER", ...)
 }
@@ -26,5 +26,23 @@ documentation for \code{ape::ace} for more information. Default: ER}
 A list of island-specific ancestral state reconstructions
 }
 \description{
-Runs geographic state ASR (discrete: island; mainland)
+Runs island-specific ancestral state reconstructions that estimate the
+geographic location of ancestral nodes.
+}
+\examples{
+# Read tree trimmed from Patton et al. 2021
+tree <- ape::read.tree(system.file("extdata",
+                                   "Patton_etal_trimmed.tree",
+                                    package = "insitu"))
+# Read species location dataframe
+dat <- read.csv(system.file("extdata",
+                            "anolis_dat.csv",
+                             package = "insitu"))
+
+# Match island data and phylogeny
+matched <- match_island_phylo(phy = tree, locs = dat)
+
+# Run ASR
+asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+
 }

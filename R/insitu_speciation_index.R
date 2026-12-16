@@ -16,6 +16,30 @@
 #'     \item{\code{island_bl}}{Total branch length of the island subtree.}
 #'     \item{\code{isci}}{In-situ contribution index: \code{n_insitu / island_bl}.}
 #'   }
+#'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Create event object
+#' map_events <- map_insitu_events(recons = asr_insitu,
+#'                                 phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 threshold = 0.5)
+#'
+#' # Find insitu speciation index for each island
+#' ind <- insitu_speciation_index(phy = matched$phy, events = map_events)
 #' @export
 
 insitu_speciation_index <- function(phy, events){

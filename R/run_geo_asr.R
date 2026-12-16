@@ -1,4 +1,7 @@
-#' Runs geographic state ASR (discrete: island; mainland)
+#' Run geographic state ASR
+#'
+#' Runs island-specific ancestral state reconstructions that estimate the
+#' geographic location of ancestral nodes.
 #'
 #' @param phy The phylogenetic tree associated with your data
 #' @param PAM A presence-absence matrix reflecting where each species of
@@ -12,6 +15,22 @@
 #' documentation for `ape::ace` for more information. Default: ER
 #' @param ... Further arguments that may be passed to `ape::ace`
 #' @return A list of island-specific ancestral state reconstructions
+#'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#'
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
 #'
 #' @export
 

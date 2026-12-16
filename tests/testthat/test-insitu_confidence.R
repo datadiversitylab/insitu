@@ -24,7 +24,7 @@ test_that("insitu_confidence returns a data.frame", {
 })
 
 # Correct number of columns (4)
-test_that("insitu_confidence returns a data.frame with 6 columns", {
+test_that("insitu_confidence returns a data.frame with 4 columns", {
   conf <- insitu_confidence(asr_insitu)
   expect_equal(ncol(conf), 4)
 })

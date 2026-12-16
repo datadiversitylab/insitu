@@ -1,4 +1,12 @@
-#' Imports and validates dated phylogenies with associated island occurrence data
+#' Matches phylogeny and location data
+#'
+#' Given a phylogenetic tree and location information for each species of
+#' interest, ensures that all species are included both in the phylogeny
+#' and the location information. Any unmatched species are dropped.
+#' \code{insitu} will print out messages clarifying which species were dropped
+#' from both the tree and data (if any). It will also print out the first five
+#' rows from the returned \code{sp_df} tibble to allow users a quick glance at
+#' their summarized data to identify anything missing.
 #'
 #' @param phy The phylogenetic tree associated with your data
 #' @param locs A dataframe with two columns: "species" and "locale". Each row

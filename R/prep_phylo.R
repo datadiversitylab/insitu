@@ -14,6 +14,13 @@
 #' @return The prepared \code{phylo} object, with \code{sampling_fraction}
 #'   stored as an attribute.
 #'
+#' @examples
+#' # Generate a random, non-ultrametric tree
+#' nu_phy <- ape::rtree(n = 30)
+#'
+#' # Handle ultrametricity
+#' phy <- prep_phylo(nu_phy)
+#'
 #' @export
 prep_phylo <- function(phy, force_ultrametric = TRUE, sampling_fraction = 1) {
   if (!inherits(phy, "phylo"))

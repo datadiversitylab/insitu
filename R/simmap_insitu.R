@@ -18,6 +18,26 @@
 #' Default: 10
 #' @return A list of island-specific ancestral state reconstructions
 #'
+#' @examples
+#' # Read in example tree
+#' tree <- ape::read.tree(system.file("extdata/Patton_etal_trimmed.tree",
+#'                                    package = "insitu"))
+#'
+#' # Read in example dataset
+#' dat <- read.csv(system.file("extdata/anolis_dat.csv",
+#'                             package = "insitu"))
+#'
+#' # Ensure that species represented in both the tree and data are the same
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # User stochastic character mapping to propagate ASR uncertainty
+#' \donttest{
+#' simmap_results <- simmap_insitu(phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 model = "ER",
+#'                                 nsim = 2)
+#' }
+#'
 #' @export
 
 simmap_insitu <- function(phy, PAM, model = "ER", nsim = 10){

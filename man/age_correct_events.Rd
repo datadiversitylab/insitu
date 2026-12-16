@@ -41,3 +41,41 @@ These nodes are flagged and optionally removed. This function also computes
 island-age-corrected rates by replacing the full path length denominator
 with the time elapsed since island formation.
 }
+\examples{
+# Read tree trimmed from Patton et al. 2021
+tree <- ape::read.tree(system.file("extdata",
+                                   "Patton_etal_trimmed.tree",
+                                    package = "insitu"))
+# Read species location dataframe
+dat <- read.csv(system.file("extdata",
+                            "anolis_dat.csv",
+                             package = "insitu"))
+# Match island data and phylogeny
+matched <- match_island_phylo(phy = tree, locs = dat)
+
+# Run ASR
+asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+
+# Create event object
+map_events <- map_insitu_events(recons = asr_insitu,
+                                phy = matched$phy,
+                                PAM = matched$PAM,
+                                threshold = 0.5)
+
+# Create named numeric vector of island ages
+# (Simply as an example and not accurate ages)
+ages <- c(42, 50, 25, 46, 10, 15)
+island_names <- c("Cuba", "Hispaniola", "Jamaica", "Puerto Rico",
+"Cat Island", "Ile de la Tortue")
+
+# Assign the names to the numeric vector
+names(ages) <- island_names
+
+# Flag likely errors based on island age
+correct_events <- age_correct_events(events = map_events,
+                                     phy = matched$phy,
+                                     island_ages = ages,
+                                     remove_predating = FALSE)
+
+
+}

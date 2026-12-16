@@ -14,6 +14,24 @@
 #'       (prob >= 0.75), \code{"moderate"} (prob >= 0.5), or
 #'       \code{"low"} (prob < 0.5).}
 #'   }
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Per-node probabilities of island presence
+#' conf <- insitu_confidence(asr_insitu)
+#'
 #' @export
 insitu_confidence <- function(recons) {
   islands <- names(recons)

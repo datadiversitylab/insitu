@@ -29,6 +29,43 @@
 #'       island's existence.}
 #'   }
 #'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Create event object
+#' map_events <- map_insitu_events(recons = asr_insitu,
+#'                                 phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 threshold = 0.5)
+#'
+#' # Create named numeric vector of island ages
+#' # (Simply as an example and not accurate ages)
+#' ages <- c(42, 50, 25, 46, 10, 15)
+#' island_names <- c("Cuba", "Hispaniola", "Jamaica", "Puerto Rico",
+#' "Cat Island", "Ile de la Tortue")
+#'
+#' # Assign the names to the numeric vector
+#' names(ages) <- island_names
+#'
+#' # Flag likely errors based on island age
+#' correct_events <- age_correct_events(events = map_events,
+#'                                      phy = matched$phy,
+#'                                      island_ages = ages,
+#'                                      remove_predating = FALSE)
+#'
+#'
 #' @export
 age_correct_events <- function(events, phy, island_ages,
                                 remove_predating = FALSE) {
@@ -80,6 +117,48 @@ age_correct_events <- function(events, phy, island_ages,
 #'     \item{\code{insitu_rate_corrected}}{In-situ events per unit time since
 #'       island formation.}
 #'   }
+#'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Create event object
+#' map_events <- map_insitu_events(recons = asr_insitu,
+#'                                 phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 threshold = 0.5)
+#'
+#' # Create named numeric vector of island ages
+#' # (Simply as an example and not accurate ages)
+#' ages <- c(42, 50, 25, 46, 10, 15)
+#' island_names <- c("Cuba", "Hispaniola", "Jamaica", "Puerto Rico",
+#' "Cat Island", "Ile de la Tortue")
+#'
+#' # Assign the names to the numeric vector
+#' names(ages) <- island_names
+#'
+#' # Remove likely errors based on island age
+#' correct_events <- age_correct_events(events = map_events,
+#'                                      phy = matched$phy,
+#'                                      island_ages = ages,
+#'                                      remove_predating = TRUE)
+#'
+#' # Get rate of in situ speciation per unit time that the island has existed
+#' rate_age <- insitu_rate_by_island_age(phy = matched$phy,
+#'                                       events = correct_events,
+#'                                       island_ages = ages)
+#'
 #'
 #' @export
 insitu_rate_by_island_age <- function(phy, events, island_ages) {

@@ -27,3 +27,22 @@ present on the island.}
 Computes per-node probabilities of island presence for all
 internal nodes
 }
+\examples{
+# Read tree trimmed from Patton et al. 2021
+tree <- ape::read.tree(system.file("extdata",
+                                   "Patton_etal_trimmed.tree",
+                                    package = "insitu"))
+# Read species location dataframe
+dat <- read.csv(system.file("extdata",
+                            "anolis_dat.csv",
+                             package = "insitu"))
+# Match island data and phylogeny
+matched <- match_island_phylo(phy = tree, locs = dat)
+
+# Run ASR
+asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+
+# Per-node probabilities of island presence
+conf <- insitu_confidence(asr_insitu)
+
+}

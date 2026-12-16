@@ -25,3 +25,11 @@ stored as an attribute.
 Handles non-ultrametricity and incomplete taxon sampling. The tree must
 be fully bifurcating.
 }
+\examples{
+# Generate a random, non-ultrametric tree
+nu_phy <- ape::rtree(n = 30)
+
+# Handle ultrametricity
+phy <- prep_phylo(nu_phy)
+
+}

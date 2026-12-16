@@ -1,4 +1,9 @@
-#' Applies decision rules to reconstructed nodes to classify each speciation event as in-situ, colonization, or ambiguous
+#' Applies decision rules to reconstructed nodes to classify each speciation
+#' event as in-situ, colonization, or ambiguous
+#'
+#' For each relevant node, looks at descendants and determines whether they are
+#' on the same island. If so, refers to the ancestral state reconstruction to
+#' infer whether an in situ speciation event occurred on this island.
 #'
 #' @param recons A list of ancestral state reconstructions returned by `run_geo_asr`.
 #' We do not recommend inputting a custom list for this function, but if you
@@ -18,8 +23,36 @@
 #' set of tips. Default: 0.5
 #' @return A dataframe including node numbers, islands associated with those
 #' nodes, and whether an in situ speciation event was likely at that node/island
-#' combination.
+#' combination. The columns are as follows:
+#'  \describe{
+#'     \item{\code{node}}{Node number.}
+#'     \item{\code{island}}{Island name.}
+#'     \item{\code{ancestor_presence_prob}}{Probability that the node's ancestor was on the same island.}
+#'     \item{\code{in_situ}}{Whether there was an in situ speciation event at this node (conditioned on the provided threshold).}
+#'     \item{\code{export}}{If there was a transition from one island to another identified, this column containss the island from which the lineage originated.}
+#'     \item{\code{import}}{If there was a transition from one island to another identified, this column contains the island that the lineage colonized.}
+#'   }
 #'
+#' @examples
+#' # Read tree trimmed from Patton et al. 2021
+#' tree <- ape::read.tree(system.file("extdata",
+#'                                    "Patton_etal_trimmed.tree",
+#'                                     package = "insitu"))
+#' # Read species location dataframe
+#' dat <- read.csv(system.file("extdata",
+#'                             "anolis_dat.csv",
+#'                              package = "insitu"))
+#' # Match island data and phylogeny
+#' matched <- match_island_phylo(phy = tree, locs = dat)
+#'
+#' # Run ASR
+#' asr_insitu <- run_geo_asr(phy = matched$phy, PAM = matched$PAM)
+#'
+#' # Create event object
+#' map_events <- map_insitu_events(recons = asr_insitu,
+#'                                 phy = matched$phy,
+#'                                 PAM = matched$PAM,
+#'                                 threshold = 0.5)
 #' @export
 
 map_insitu_events <- function(recons, phy, PAM, threshold = 0.5){
